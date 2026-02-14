@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    width:350px;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+p{
+    font-size:18px;
+    color:#555;
+}
+
+.btn{
+    margin:15px;
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes-btn{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no-btn{
+    background:#444;
+    color:white;
+    position:absolute;
+}
+
+.big-yes{
+    transform:scale(1.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <h1>I'm Really Sorry ❤️</h1>
+    <p>
+        I know I made a mistake...  
+        and i genuinly feel sorry ki mai ni kar paya kuch.🥺 
+        PLease maff kardo yr mai late ho gya thora pr yrr aisa ni hai ki tm mereiye special nahi ho bilkul......YOUR ARE VERY SPECIAL TO MEE TO MY ENTIRE LIFE!!<br><br> 
+        <h3>Will you PLEASE forgive me?</h3>
+    </p>
+
+    <button class="btn yes-btn" id="yesBtn" onclick="goToValentine()">Yes, I Forgive You 💖</button>
+    <button class="btn no-btn" id="noBtn">No 😒</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.getElementById("container");
+
+let attempts = 0;
+
+noBtn.addEventListener("mouseover", handleNo);
+noBtn.addEventListener("click", handleNo);
+
+function handleNo(){
+    attempts++;
+
+    if(attempts >= 5){
+        alert("You can't say no anymore 😏💖");
+        noBtn.style.display = "none";
+        yesBtn.classList.add("big-yes");
+        return;
+    }
+
+    moveButton();
+}
+
+function moveButton(){
+    const containerRect = container.getBoundingClientRect();
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = containerRect.width - btnWidth;
+    const maxY = containerRect.height - btnHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+function goToValentine(){
+    window.location.href = "valentine.html";
+}
+</script>
+
+</body>
+</html>

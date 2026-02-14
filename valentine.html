@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#1a0000,#3b0000,#660000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    color:#f8d7da;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#b3002d;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{ transform:translateY(0); opacity:1; }
+    100%{ transform:translateY(-100vh); opacity:0; }
+}
+
+/* Glowing Name */
+.glow-name{
+    margin-top:20px;
+    font-size:36px;
+    font-weight:bold;
+    color:#ff1a4d;
+    text-shadow:0 0 15px #ff1a4d,0 0 25px #990000;
+    animation:pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow{
+    from{ text-shadow:0 0 15px #ff1a4d,0 0 25px #990000; }
+    to{ text-shadow:0 0 25px #ff4d6d,0 0 40px #b3002d; }
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    bottom:-100px;
+    font-size:40px;
+    animation:floatBalloon 6s linear forwards;
+}
+
+@keyframes floatBalloon{
+    0%{ transform:translateY(0); }
+    100%{ transform:translateY(-120vh); }
+}
+
+/* Content */
+.container{
+    z-index:10;
+    padding:20px;
+}
+
+h1{
+    font-size:42px;
+    color:#ff4d6d;
+    text-shadow:0 0 20px #800000;
+}
+
+p{
+    font-size:20px;
+    max-width:520px;
+    margin:auto;
+    line-height:1.7;
+}
+
+button{
+    margin-top:30px;
+    padding:14px 30px;
+    font-size:16px;
+    border:none;
+    border-radius:40px;
+    background:#800000;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 15px #660000;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px #b3002d;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#2b0000;
+    color:#ff4d6d;
+    padding:35px;
+    border-radius:25px;
+    display:none;
+    box-shadow:0 0 40px #990000;
+    z-index:20;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day ❤️</h1>
+
+    <p>
+        In this dark maroon night,  
+        you are the only light in my life.  
+        You are my forever, my heartbeat, my everything. ❤️‍🔥
+    </p>
+
+    <!-- CHANGE NAME HERE -->
+    <div class="glow-name">❤️ AKANKSHA JII ❤️</div>
+
+    <button onclick="celebrate()">Open My Heart 💌</button>
+</div>
+
+<div class="popup" id="popup">
+    <h2>❤️ MY CHOTU SA DIL ❤️</h2>
+    <p>No matter what happens, my heart will always choose you. I will choose you on the darkest night, when you cannot chosse youself and be with you. Sorry that i cannot prove how much I cared about you through my action but my heart cannot stop caring about you. You are very special to me and will always be. <br><br>kuch gehra sa likhu to tumhari 'ankhon' se jada kyu likhu<br>
+    kuch mehka sa likhu to tumhari 'muskurahat' se jada kya likhu<br> Kuch thahara sa likhu to 'apne dil' se jada kya likhu <br> kuch khubsurat sa likhu to 'apke naam' se jada kya likhu  <br><br><br>I LOVE YOUUU SOOOO MUCHHHHH</p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+
+/* Main Celebration Function */
+function celebrate(){
+    document.getElementById("popup").style.display="block";
+    burstConfetti();
+    launchBalloons();
+}
+
+/* Close popup */
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* Floating Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25+10)+"px";
+    heart.style.animationDuration = (Math.random()*3+4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,400);
+
+/* Confetti Burst */
+function burstConfetti(){
+    for(let i=0;i<100;i++){
+        const confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+        confetti.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),5000);
+    }
+}
+
+/* Balloon Launch */
+function launchBalloons(){
+    for(let i=0;i<20;i++){
+        const balloon=document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.innerHTML="🎈";
+        balloon.style.left=Math.random()*100+"vw";
+        balloon.style.animationDuration=(Math.random()*4+4)+"s";
+        document.body.appendChild(balloon);
+        setTimeout(()=>balloon.remove(),8000);
+    }
+}
+</script>
+
+</body>
+</html>
